@@ -1,0 +1,64 @@
+### Müşterileri listele
+GET http://localhost:5000/api/customers
+
+### Yeni müşteri ekle
+POST http://localhost:5000/api/customers
+Content-Type: application/json
+
+{
+    "first_name": "Ali",
+    "last_name": "Yılmaz",
+    "phone": "05551234567",
+    "address": "Amasya"
+}
+### Tüm araçları listele
+GET http://localhost:5000/api/vehicles
+
+### Yeni araç ekle
+POST http://localhost:5000/api/vehicles
+Content-Type: application/json
+
+{
+    "customer_id": 1,
+    "plate": "05 ABC 123",
+    "brand": "Renault",
+    "model": "Clio",
+    "model_year": 2022,
+    "chassis_number": "TESTSASI123456789",
+    "mileage": 25000,
+    "fuel_type": "Benzin"
+}
+### Ali Yılmaz'ın araçlarını listele
+GET http://localhost:5000/api/vehicles/customer/1
+
+### Araç bilgilerini güncelle
+PUT http://localhost:5000/api/vehicles/1
+Content-Type: application/json
+
+{
+    "plate": "05 ABC 123",
+    "brand": "Renault",
+    "model": "Clio",
+    "model_year": 2022,
+    "mileage": 30000,
+    "fuel_type": "Benzin"
+}
+
+### Araç sil
+DELETE http://localhost:5000/api/vehicles/1
+
+### Çalışanları listele
+GET http://localhost:5000/api/employees
+
+### Yeni çalışan ekle
+POST http://localhost:5000/api/employees
+Content-Type: application/json
+
+{
+    "email": "testcalisan@gmail.com",
+    "password": "12345678",
+    "first_name": "Ahmet",
+    "last_name": "Yılmaz",
+    "job_title": "mechanic",
+    "phone": "05551234567"
+}
