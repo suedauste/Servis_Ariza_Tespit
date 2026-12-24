@@ -132,4 +132,108 @@ router.post("/", (req, res) => {
 router.get("/test", (req, res) => {
     res.send("Employees route çalışıyor!");
 });
+
+// Çalışan bilgilerini güncelle
+router.put("/:id", (req, res) => {
+    const { id } = req.params;
+    const {
+        first_name,
+        last_name,
+        job_title,
+        phone,
+        email
+    } = req.body;
+
+    const validJobs = [
+        "technician",
+        "service_advisor",
+        "mechanic",
+        "body_paint"
+    ];
+
+    if (!first_name || !last_name || !job_title) {
+        return res.status(400).json({
+            message: "Ad, soyad ve görev zorunludur."
+        });
+    }
+
+    if (!validJobs.includes(job_title)) {
+        return res.status(400).json({
+            message: "Geçersiz çalışan görevi."
+        });
+    }
+
+    const employeeSql = `
+        UPDATE employees
+        SET first_name = ?, last_name = ?, job_title = ?, phone = ?
+        WHERE id = ?
+    `;
+
+    db.query(
+        employeeSql,
+        [first_name, last_name, job_title, phone || null, id],
+        (err, result) => {
+            if (err) {
+                return res.status(500).json({ error: err.message });
+            }
+
+            if (result.affectedRows === 0) {
+                return res.status(404).json({
+                    message: "Çalışan bulunamadı."
+                });
+            }
+
+            if (!email) {
+                return res.json({
+                    message: "Çalışan bilgileri güncellendi."
+                });
+            }
+
+            const userSql = `
+                UPDATE users
+                SET email = ?
+                WHERE id = (SELECT user_id FROM employees WHERE employees.id = ?)
+            `;
+
+            db.query(userSql, [email, id], (err) => {
+                if (err) {
+                    return res.status(500).json({ error: err.message });
+                }
+
+                res.json({
+                    message: "Çalışan bilgileri güncellendi."
+                });
+            });
+        }
+    );
+});
+
+// Çalışan sil
+router.delete("/:id", (req, res) => {
+    const { id } = req.params;
+
+    const sql = `
+        DELETE FROM employees
+        WHERE id = ?
+    `;
+
+    db.query(sql, [id], (err, result) => {
+        if (err) {
+            return res.status(500).json({ error: err.message });
+        }
+
+        if (result.affectedRows === 0) {
+            return res.status(404).json({
+                message: "Çalışan bulunamadı."
+            });
+        }
+
+        res.json({
+            message: "Çalışan başarıyla silindi."
+        });
+    });
+});
+
+
+
 module.exports = router;

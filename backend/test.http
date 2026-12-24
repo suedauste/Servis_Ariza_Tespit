@@ -62,3 +62,193 @@ Content-Type: application/json
     "job_title": "mechanic",
     "phone": "05551234567"
 }
+
+### Çalışanları listele
+GET http://localhost:5000/api/employees
+
+### Yeni çalışan ekle
+POST http://localhost:5000/api/employees
+Content-Type: application/json
+
+{
+    "email": "testcalisan@gmail.com",
+    "password": "12345678",
+    "first_name": "Ahmet",
+    "last_name": "Yılmaz",
+    "job_title": "mechanic",
+    "phone": "05551234567"
+}
+
+### Çalışan güncelle
+PUT http://localhost:5000/api/employees/1
+Content-Type: application/json
+
+{
+    "first_name": "Ahmet",
+    "last_name": "Demir",
+    "job_title": "technician",
+    "phone": "05559998877",
+    "email": "ahmetdemir@gmail.com"
+}
+
+### Çalışan sil
+DELETE http://localhost:5000/api/employees/1
+
+### Servis taleplerini listele
+GET http://localhost:5000/api/service-requests
+
+### Müşterileri listele
+GET http://localhost:5000/api/customers
+
+### Araçları listele
+GET http://localhost:5000/api/vehicles
+
+### Yeni müşteri ekle
+POST http://localhost:5000/api/customers
+Content-Type: application/json
+
+{
+    "first_name": "Ali",
+    "last_name": "Yılmaz",
+    "phone": "05551234567",
+    "address": "Amasya"
+}
+
+### Yeni araç ekle
+POST http://localhost:5000/api/vehicles
+Content-Type: application/json
+
+{
+    "customer_id": 1,
+    "plate": "05 ABC 123",
+    "brand": "Renault",
+    "model": "Clio",
+    "model_year": 2022,
+    "chassis_number": "TESTSASI123456789",
+    "mileage": 25000,
+    "fuel_type": "Benzin"
+}
+
+### Yeni servis talebi oluştur
+POST http://localhost:5000/api/service-requests
+Content-Type: application/json
+
+{
+    "vehicle_id": 1,
+    "customer_id": 1,
+    "description": "Periyodik bakım ve motor kontrolü"
+}
+
+### Servis taleplerini listele
+GET http://localhost:5000/api/service-requests
+
+### Servis talebi durumunu güncelle
+PUT http://localhost:5000/api/service-requests/1
+Content-Type: application/json
+
+{
+    "status": "accepted"
+}
+
+### Servis talebini sil
+DELETE http://localhost:5000/api/service-requests/1
+
+### İş emirlerini listele
+GET http://localhost:5000/api/work-orders
+
+### Yeni iş emri oluştur
+POST http://localhost:5000/api/work-orders
+Content-Type: application/json
+
+{
+    "vehicle_id": 1,
+    "service_request_id": null,
+    "technician_id": null,
+    "complaint": "Motor kontrolü ve periyodik bakım"
+}
+
+### İş emrini güncelle
+PUT http://localhost:5000/api/work-orders/1
+Content-Type: application/json
+
+{
+    "technician_id": null,
+    "complaint": "Motor kontrolü ve periyodik bakım tamamlanacak",
+    "status": "in_progress",
+    "completion_date": null
+}
+
+### İş emrini sil
+DELETE http://localhost:5000/api/work-orders/1
+
+### Arıza teşhislerini listele
+GET http://localhost:5000/api/diagnostics
+
+### Yeni arıza teşhisi oluştur
+POST http://localhost:5000/api/diagnostics
+Content-Type: application/json
+
+{
+    "work_order_id": 1,
+    "employee_id": 1,
+    "fault_description": "Motor yağ kaçağı tespit edildi.",
+    "severity": "medium"
+}
+
+### Arıza teşhisini güncelle
+PUT http://localhost:5000/api/diagnostics/1
+Content-Type: application/json
+
+{
+    "fault_description": "Motor yağ kaçağı ve conta problemi tespit edildi.",
+    "severity": "high"
+}
+
+### Arıza teşhislerini listele
+GET http://localhost:5000/api/diagnostics
+
+
+### Yeni arıza teşhisi oluştur
+POST http://localhost:5000/api/diagnostics
+Content-Type: application/json
+
+{
+    "work_order_id": 1,
+    "employee_id": 1,
+    "fault_description": "Motor yağ kaçağı tespit edildi.",
+    "severity": "medium"
+}
+
+### Yeni iş emri oluştur
+POST http://localhost:5000/api/work-orders
+Content-Type: application/json
+
+{
+    "vehicle_id": 1,
+    "service_request_id": null,
+    "technician_id": null,
+    "complaint": "Motor kontrolü ve periyodik bakım"
+}
+### Yeni arıza teşhisi oluştur
+POST http://localhost:5000/api/diagnostics
+Content-Type: application/json
+
+{
+    "work_order_id": 2,
+    "employee_id": 1,
+    "fault_description": "Motor yağ kaçağı tespit edildi.",
+    "severity": "medium"
+}
+
+### Yeni çalışan ekle
+POST http://localhost:5000/api/employees
+Content-Type: application/json
+
+{
+    "email": "teknisyen2@gmail.com",
+    "password": "12345678",
+    "first_name": "Mehmet",
+    "last_name": "Demir",
+    "job_title": "technician",
+    "phone": "05551112233"
+}

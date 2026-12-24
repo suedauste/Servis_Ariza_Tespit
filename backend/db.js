@@ -5,7 +5,8 @@ const db = mysql.createConnection({
     host: "localhost",
     user: "root",
     password: process.env.DB_PASSWORD,
-    database: "servis_ariza_tespit"
+    database: "servis_ariza_tespit",
+    allowPublicKeyRetrieval: true
 });
 
 db.connect((err) => {
