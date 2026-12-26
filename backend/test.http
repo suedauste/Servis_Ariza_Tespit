@@ -392,3 +392,180 @@ Content-Type: application/json
 }
 ### Yedek parçayı sil
 DELETE http://localhost:5000/api/parts/1
+
+
+### İş emirlerinde kullanılan parçaları listele
+GET http://localhost:5000/api/work-order-parts
+
+### Parçaları listele
+GET http://localhost:5000/api/parts
+
+### Yeni yedek parça ekle
+POST http://localhost:5000/api/parts
+Content-Type: application/json
+
+{
+    "part_name": "Hava Filtresi",
+    "part_code": "HF-002",
+    "description": "Renault Clio uyumlu hava filtresi",
+    "purchase_price": 300,
+    "sale_price": 450,
+    "stock_quantity": 15,
+    "minimum_stock": 3
+}
+
+### Yedek parçaları listele
+GET http://localhost:5000/api/parts
+### İş emrine parça ekle
+POST http://localhost:5000/api/work-order-parts
+Content-Type: application/json
+
+{
+    "work_order_id": 2,
+    "part_id": 1,
+    "quantity": 2,
+    "unit_price": 450
+}
+
+### İş emirlerini listele
+GET http://localhost:5000/api/work-orders
+
+### İş emrindeki parçayı güncelle
+PUT http://localhost:5000/api/work-order-parts/2
+Content-Type: application/json
+
+{
+    "quantity": 3,
+    "unit_price": 500
+}
+
+
+### İş emrindeki parçayı sil
+DELETE http://localhost:5000/api/work-order-parts/2
+
+### Stok hareketlerini listele
+GET http://localhost:5000/api/inventory-movements
+
+### Stok girişi oluştur
+POST http://localhost:5000/api/inventory-movements
+Content-Type: application/json
+
+{
+  "part_id": 1,
+  "movement_type": "in",
+  "quantity": 10,
+  "description": "Test stok girişi"
+}
+
+### Stok çıkışı oluştur
+POST http://localhost:5000/api/inventory-movements
+Content-Type: application/json
+
+{
+  "part_id": 1,
+  "movement_type": "out",
+  "quantity": 3,
+  "description": "Test stok çıkışı"
+}
+
+### Stok hareketini sil
+DELETE http://localhost:5000/api/inventory-movements/2
+
+### Ödemeleri listele
+GET http://localhost:5000/api/payments
+
+### Yeni ödeme oluştur
+POST http://localhost:5000/api/payments
+Content-Type: application/json
+
+{
+  "work_order_id": 2,
+  "amount": 1500,
+  "payment_method": "credit_card",
+  "status": "completed"
+}
+
+### Ödeme güncelle
+PUT http://localhost:5000/api/payments/1
+Content-Type: application/json
+
+{
+  "amount": 2000,
+  "payment_method": "cash",
+  "status": "pending"
+}
+
+### Ödeme sil
+DELETE http://localhost:5000/api/payments/1
+
+### İş emri durum geçmişini listele
+GET http://localhost:5000/api/work-order-status-history
+
+### Yeni durum geçmişi kaydı
+POST http://localhost:5000/api/work-order-status-history
+Content-Type: application/json
+
+{
+  "work_order_id": 2,
+  "changed_by": 1,
+  "old_status": "accepted",
+  "new_status": "in_progress"
+}
+
+
+### Belirli iş emrinin durum geçmişi
+GET http://localhost:5000/api/work-order-status-history/work-order/2
+
+### İş emri fotoğraflarını listele
+GET http://localhost:5000/api/work-order-images
+
+
+### Yeni iş emri fotoğrafı ekle
+POST http://localhost:5000/api/work-order-images
+Content-Type: application/json
+
+{
+  "work_order_id": 2,
+  "uploaded_by": 1,
+  "image_path": "uploads/test-arac.jpg",
+  "image_type": "before"
+}
+
+### Belirli iş emrinin fotoğraflarını listele
+GET http://localhost:5000/api/work-order-images/work-order/2
+### İş emri fotoğraf kaydını sil
+DELETE http://localhost:5000/api/work-order-images/1
+
+
+### Kullanıcıları listele
+GET http://localhost:5000/api/users
+
+### Yeni kullanıcı oluştur
+POST http://localhost:5000/api/users
+Content-Type: application/json
+
+{
+  "email": "testkullanici@gmail.com",
+  "password": "Test12345!",
+  "role": "customer"
+}
+
+### Kullanıcı güncelle
+PUT http://localhost:5000/api/users/3
+Content-Type: application/json
+
+{
+  "email": "testguncel@gmail.com",
+  "role": "customer"
+}
+
+### Kullanıcı girişi
+POST http://localhost:5000/api/users/login
+Content-Type: application/json
+
+{
+  "email": "testguncel@gmail.com",
+  "password": "Test12345!"
+}
+### Kullanıcı sil
+DELETE http://localhost:5000/api/users/3

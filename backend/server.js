@@ -12,6 +12,13 @@ const diagnosticsRouter = require("./routes/diagnostics");
 const serviceOperationsRouter = require("./routes/serviceOperations");
 const estimatesRouter = require("./routes/estimates");
 const partsRouter = require("./routes/parts");
+const workOrderPartsRouter = require("./routes/workOrderParts");
+const inventoryMovementsRouter = require("./routes/inventoryMovements");
+const paymentsRouter = require("./routes/payments");
+const workOrderStatusHistoryRouter = require("./routes/workOrderStatusHistory");
+const workOrderImagesRouter = require("./routes/workOrderImages");
+const usersRouter = require("./routes/users");
+
 console.log("EMPLOYEES ROUTER YÜKLENDİ");
 
 
@@ -28,6 +35,14 @@ app.use("/api/diagnostics", diagnosticsRouter);
 app.use("/api/service-operations", serviceOperationsRouter);
 app.use("/api/estimates", estimatesRouter);
 app.use("/api/parts", partsRouter);
+app.use("/api/work-order-parts", workOrderPartsRouter);
+app.use("/api/inventory-movements", inventoryMovementsRouter);
+app.use("/api/payments", paymentsRouter);
+app.use("/api/work-order-status-history", workOrderStatusHistoryRouter);
+app.use("/api/work-order-images", workOrderImagesRouter);
+app.use("/api/users", usersRouter);
+
+
 app.get("/test-server", (req, res) => {
     res.send("Doğru sunucu çalışıyor!");
 });
