@@ -9,6 +9,9 @@ const employeesRouter = require("./routes/employees");
 const serviceRequestsRouter = require("./routes/serviceRequests");
 const workOrdersRouter = require("./routes/workOrders");
 const diagnosticsRouter = require("./routes/diagnostics");
+const serviceOperationsRouter = require("./routes/serviceOperations");
+const estimatesRouter = require("./routes/estimates");
+const partsRouter = require("./routes/parts");
 console.log("EMPLOYEES ROUTER YÜKLENDİ");
 
 
@@ -22,7 +25,9 @@ app.use("/api/employees", employeesRouter);
 app.use("/api/service-requests", serviceRequestsRouter);
 app.use("/api/work-orders", workOrdersRouter);
 app.use("/api/diagnostics", diagnosticsRouter);
-
+app.use("/api/service-operations", serviceOperationsRouter);
+app.use("/api/estimates", estimatesRouter);
+app.use("/api/parts", partsRouter);
 app.get("/test-server", (req, res) => {
     res.send("Doğru sunucu çalışıyor!");
 });

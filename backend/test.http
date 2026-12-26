@@ -252,3 +252,143 @@ Content-Type: application/json
     "job_title": "technician",
     "phone": "05551112233"
 }
+
+### Arıza teşhislerini listele
+GET http://localhost:5000/api/diagnostics
+
+### Müşteriler
+GET http://localhost:5000/api/customers
+
+### Araçlar
+GET http://localhost:5000/api/vehicles
+
+### İş emirleri
+GET http://localhost:5000/api/work-orders
+
+### Diagnostics testi için araç oluştur
+POST http://localhost:5000/api/vehicles
+Content-Type: application/json
+
+{
+    "customer_id": 1,
+    "plate": "05 ABC 123",
+    "brand": "Renault",
+    "model": "Clio",
+    "model_year": 2022,
+    "chassis_number": "TESTSASI123456789",
+    "mileage": 25000,
+    "fuel_type": "Benzin"
+}
+### Diagnostics testi için iş emri oluştur
+POST http://localhost:5000/api/work-orders
+Content-Type: application/json
+
+{
+    "vehicle_id": 2,
+    "service_request_id": null,
+    "technician_id": 2,
+    "complaint": "Motor kontrolü ve yağ kaçağı incelemesi"
+}
+### Yeni arıza teşhisi oluştur
+POST http://localhost:5000/api/diagnostics
+Content-Type: application/json
+
+{
+    "work_order_id": 1,
+    "employee_id": 2,
+    "fault_description": "Motor yağ kaçağı tespit edildi.",
+    "severity": "medium"
+}
+
+### Arıza teşhisini güncelle
+PUT http://localhost:5000/api/diagnostics/2
+Content-Type: application/json
+
+{
+    "fault_description": "Motor yağ kaçağı ve conta problemi tespit edildi.",
+    "severity": "high"
+}
+### Arıza teşhisini sil
+DELETE http://localhost:5000/api/diagnostics/2
+
+### Servis işlemlerini listele
+GET http://localhost:5000/api/service-operations
+
+### Yeni servis işlemi oluştur
+POST http://localhost:5000/api/service-operations
+Content-Type: application/json
+
+{
+    "work_order_id": 1,
+    "employee_id": 2,
+    "operation_name": "Motor kontrolü",
+    "description": "Motor ve yağ kaçağı kontrol edildi.",
+    "labor_cost": 1500,
+    "status": "pending"
+}
+
+### Servis işlemini güncelle
+PUT http://localhost:5000/api/service-operations/1
+Content-Type: application/json
+
+{
+    "operation_name": "Motor ve yağ kaçağı kontrolü",
+    "description": "Motor kontrol edildi, yağ kaçağı ve conta problemi incelendi.",
+    "labor_cost": 2000,
+    "status": "in_progress"
+}
+### Servis işlemini sil
+DELETE http://localhost:5000/api/service-operations/1
+
+### Tahmini maliyetleri listele
+GET http://localhost:5000/api/estimates
+### Yeni tahmini maliyet oluştur
+POST http://localhost:5000/api/estimates
+Content-Type: application/json
+
+{
+    "work_order_id": 1,
+    "total_labor_cost": 2000,
+    "total_parts_cost": 3500
+}
+### Tahmini maliyeti güncelle
+PUT http://localhost:5000/api/estimates/1
+Content-Type: application/json
+
+{
+    "total_labor_cost": 2500,
+    "total_parts_cost": 4000,
+    "status": "approved"
+}
+### Tahmini maliyeti sil
+DELETE http://localhost:5000/api/estimates/1
+### Yedek parçaları listele
+GET http://localhost:5000/api/parts
+### Yeni yedek parça ekle
+POST http://localhost:5000/api/parts
+Content-Type: application/json
+
+{
+    "part_name": "Yağ Filtresi",
+    "part_code": "YF-001",
+    "description": "Renault Clio uyumlu yağ filtresi",
+    "purchase_price": 250,
+    "sale_price": 350,
+    "stock_quantity": 20,
+    "minimum_stock": 5
+}
+### Yedek parçayı güncelle
+PUT http://localhost:5000/api/parts/1
+Content-Type: application/json
+
+{
+    "part_name": "Renault Yağ Filtresi",
+    "part_code": "YF-001",
+    "description": "Renault Clio için kaliteli yağ filtresi",
+    "purchase_price": 280,
+    "sale_price": 400,
+    "stock_quantity": 25,
+    "minimum_stock": 5
+}
+### Yedek parçayı sil
+DELETE http://localhost:5000/api/parts/1
