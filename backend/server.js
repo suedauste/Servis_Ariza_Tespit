@@ -18,6 +18,7 @@ const paymentsRouter = require("./routes/payments");
 const workOrderStatusHistoryRouter = require("./routes/workOrderStatusHistory");
 const workOrderImagesRouter = require("./routes/workOrderImages");
 const usersRouter = require("./routes/users");
+const { verifyToken, authorizeRoles } = require("./middleware/auth");
 
 console.log("EMPLOYEES ROUTER YÜKLENDİ");
 
@@ -51,6 +52,20 @@ app.get("/", (req, res) => {
 });
 
 const PORT = process.env.PORT || 5000;
+
+// JWT korumalı test endpoint'i
+// Sadece admin erişebilir
+app.get(
+    "/api/admin-test",
+    verifyToken,
+    authorizeRoles("admin"),
+    (req, res) => {
+        res.json({
+            message: "Admin erişimi başarılı!",
+            user: req.user
+        });
+    }
+);
 
 app.listen(PORT, () => {
     console.log(`Sunucu http://localhost:${PORT} adresinde çalışıyor.`);

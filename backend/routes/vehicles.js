@@ -1,10 +1,10 @@
-
+const { verifyToken, authorizeRoles } = require("../middleware/auth");
 const express = require("express");
 const router = express.Router();
 const db = require("../db");
 
 // Tüm araçları listele
-router.get("/", (req, res) => {
+router.get("/", verifyToken, authorizeRoles("admin", "employee"), (req, res) => {
     const sql = `
         SELECT vehicles.*, customers.first_name, customers.last_name
         FROM vehicles
@@ -21,7 +21,7 @@ router.get("/", (req, res) => {
 });
 
 // Yeni araç ekle
-router.post("/", (req, res) => {
+router.post("/", verifyToken, authorizeRoles("admin", "employee"), (req, res) => {
     const {
         customer_id,
         plate,
@@ -72,7 +72,7 @@ router.post("/", (req, res) => {
 });
 
 // Belirli bir müşterinin araçlarını listele
-router.get("/customer/:customerId", (req, res) => {
+router.get("/customer/:customerId", verifyToken, authorizeRoles("admin", "employee"), (req, res) => {
     const customerId = req.params.customerId;
 
     const sql = `
@@ -90,7 +90,7 @@ router.get("/customer/:customerId", (req, res) => {
 });
 
 // Araç bilgilerini güncelle
-router.put("/:id", (req, res) => {
+router.put("/:id", verifyToken, authorizeRoles("admin", "employee"), (req, res) => {
     const { id } = req.params;
     const {
         plate,
@@ -128,7 +128,7 @@ router.put("/:id", (req, res) => {
 });
 
 // Araç sil
-router.delete("/:id", (req, res) => {
+router.delete("/:id", verifyToken, authorizeRoles("admin"), (req, res) => {
     const { id } = req.params;
 
     const sql = "DELETE FROM vehicles WHERE id = ?";

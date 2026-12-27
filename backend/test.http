@@ -569,3 +569,134 @@ Content-Type: application/json
 }
 ### Kullanıcı sil
 DELETE http://localhost:5000/api/users/3
+
+### JWT ile kullanıcı girişi
+POST http://localhost:5000/api/users/login
+Content-Type: application/json
+
+{
+  "email": "ahmetdemir@gmail.com",
+  "password": "1234"
+}
+### JWT test kullanıcısı oluştur
+POST http://localhost:5000/api/users
+Content-Type: application/json
+
+{
+  "email": "jwttest@gmail.com",
+  "password": "Test12345!",
+  "role": "customer"
+}
+### JWT giriş testi
+POST http://localhost:5000/api/users/login
+Content-Type: application/json
+
+{
+  "email": "teknisyen2@gmail.com",
+  "password": "12345678"
+}
+### Token olmadan korumalı endpoint testi
+GET http://localhost:5000/api/protected-test
+### Token ile korumalı endpoint testi
+GET http://localhost:5000/api/protected-test
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwiZW1haWwiOiJqd3R0ZXN0QGdtYWlsLmNvbSIsInJvbGUiOiJjdXN0b21lciIsImlhdCI6MTc5ODM4Mjc5NCwiZXhwIjoxNzk4Mzg2Mzk0fQ.DqJPv0AXv0E6R97vMpUJ3aIvkaAr6awfPjlo-Q0LzPE
+
+### Müşteri admin paneline erişmeye çalışıyor
+GET http://localhost:5000/api/admin-test
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwiZW1haWwiOiJqd3R0ZXN0QGdtYWlsLmNvbSIsInJvbGUiOiJjdXN0b21lciIsImlhdCI6MTc5ODM4MzMwMSwiZXhwIjoxNzk4Mzg2OTAxfQ.8uyAkNB6oaZK-LxiUt1YShVX86Fk3FEKcf_2aMMF8_E
+### Kullanıcıları kontrol et
+GET http://localhost:5000/api/users
+### Test kullanıcısını admin yap
+PUT http://localhost:5000/api/users/4
+Content-Type: application/json
+
+{
+  "role": "admin"
+}
+
+### Admin olarak giriş
+POST http://localhost:5000/api/users/login
+Content-Type: application/json
+
+{
+  "email": "jwttest@gmail.com",
+  "password": "Test12345!"
+}
+### Admin erişim testi
+GET http://localhost:5000/api/admin-test
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwiZW1haWwiOiJqd3R0ZXN0QGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODM4MzQ5OCwiZXhwIjoxNzk4Mzg3MDk4fQ.gVqT3FkAKYaynpRLZukdxFXATlOIEPldlVgOm8SEumo
+
+### Kullanıcı listesi - Admin
+GET http://localhost:5000/api/users
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwiZW1haWwiOiJqd3R0ZXN0QGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODM4NDI1MSwiZXhwIjoxNzk4Mzg3ODUxfQ.KTliriDXMkaxEeJxLEv1dyZ7iJIr8U0ArfxmtltBiqk
+### Yetkisiz kullanıcı testi
+GET http://localhost:5000/api/users
+### Employee yetki testi
+GET http://localhost:5000/api/users
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywiZW1haWwiOiJ0ZWtuaXN5ZW4yQGdtYWlsLmNvbSIsInJvbGUiOiJlbXBsb3llZSIsImlhdCI6MTc5ODM4NDU5NSwiZXhwIjoxNzk4Mzg4MTk1fQ.PbFghjuobLul9LG6SoaE_9Yk4rNcJt-nag0k6DyYK2Q
+
+### Admin - Araçları listele
+GET http://localhost:5000/api/vehicles
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwiZW1haWwiOiJqd3R0ZXN0QGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODM4ODI1NiwiZXhwIjoxNzk4MzkxODU2fQ.eRyOO3St2QQCj8P3KvwTHqBuv2ox51mSfRb5Z2YCSS8
+### Tokensız araç listeleme testi
+GET http://localhost:5000/api/vehicles
+### Employee - Araçları listele
+GET http://localhost:5000/api/vehicles
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwiZW1haWwiOiJqd3R0ZXN0QGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODM4ODUxMCwiZXhwIjoxNzk4MzkyMTEwfQ.iqGR4CCLkChQK38mTIj6AqRYulDzzYGnC7MipTySOuo
+### Admin - Çalışanları listele
+GET http://localhost:5000/api/employees
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwiZW1haWwiOiJqd3R0ZXN0QGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODM4ODUxMCwiZXhwIjoxNzk4MzkyMTEwfQ.iqGR4CCLkChQK38mTIj6AqRYulDzzYGnC7MipTySOuo
+### Tokensız çalışan listeleme
+GET http://localhost:5000/api/employees
+### Employee - Çalışanları listele
+GET http://localhost:5000/api/employees
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwiZW1haWwiOiJqd3R0ZXN0QGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODM4ODUxMCwiZXhwIjoxNzk4MzkyMTEwfQ.iqGR4CCLkChQK38mTIj6AqRYulDzzYGnC7MipTySOuo
+### Admin - Servis taleplerini listele
+GET http://localhost:5000/api/service-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwiZW1haWwiOiJqd3R0ZXN0QGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODM4ODUxMCwiZXhwIjoxNzk4MzkyMTEwfQ.iqGR4CCLkChQK38mTIj6AqRYulDzzYGnC7MipTySOuo
+### Tokensız servis talebi listeleme
+GET http://localhost:5000/api/service-requests
+### Employee - Servis taleplerini listele
+GET http://localhost:5000/api/service-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwiZW1haWwiOiJqd3R0ZXN0QGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODM4ODUxMCwiZXhwIjoxNzk4MzkyMTEwfQ.iqGR4CCLkChQK38mTIj6AqRYulDzzYGnC7MipTySOuo
+### Yeni müşteri oluştur
+POST http://localhost:5000/api/users/login
+Content-Type: application/json
+
+{
+    "email": "testmusteri1@gmail.com",
+    "password": "TestMusteri123!"
+}
+### Test müşterisine araç ekle
+POST http://localhost:5000/api/vehicles
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwiZW1haWwiOiJqd3R0ZXN0QGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODM5MDU2MywiZXhwIjoxNzk4Mzk0MTYzfQ.B0S_9JP19oWU0jHUH68c3nli9oJSH1dGbOheMZtLk-c
+Content-Type: application/json
+
+{
+    "customer_id": 5,
+    "plate": "05 TEST 005",
+    "brand": "Toyota",
+    "model": "Corolla",
+    "model_year": 2023,
+    "chassis_number": "TESTSASI555555555",
+    "mileage": 15000,
+    "fuel_type": "Benzin"
+}
+### Müşteri servis talebi oluştur
+POST http://localhost:5000/api/service-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NSwiZW1haWwiOiJ0ZXN0bXVzdGVyaTFAZ21haWwuY29tIiwicm9sZSI6ImN1c3RvbWVyIiwiaWF0IjoxNzk4MzkwNzE4LCJleHAiOjE3OTgzOTQzMTh9.I8WQKbmk_jHkmQ_Ci7eIUeUNV44aq0A1CpR2ACnAL18
+Content-Type: application/json
+
+{
+    "vehicle_id": 3,
+    "description": "Aracımın periyodik bakımını yaptırmak istiyorum."
+}
+### Başkasının aracına talep açma testi
+POST http://localhost:5000/api/service-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NSwiZW1haWwiOiJ0ZXN0bXVzdGVyaTFAZ21haWwuY29tIiwicm9sZSI6ImN1c3RvbWVyIiwiaWF0IjoxNzk4MzkwODU2LCJleHAiOjE3OTgzOTQ0NTZ9.pHeLVu1ceF6PJuZEIqvMXhVNAXN2nQochaEty7cbVn0
+Content-Type: application/json
+
+{
+    "vehicle_id": 2,
+    "description": "Araç bakımı"
+}

@@ -1,12 +1,14 @@
+const { verifyToken, authorizeRoles } = require("../middleware/auth");
 const express = require("express");
 const router = express.Router();
 const db = require("../db");
 const bcrypt = require("bcryptjs");
+const jwt = require("jsonwebtoken");
 
 const validRoles = ["admin", "employee", "customer"];
 
 // GET - Kullanıcıları listele
-router.get("/", (req, res) => {
+router.get("/", verifyToken, authorizeRoles("admin"), (req, res) => {
     const sql = `
         SELECT id, email, role, created_at
         FROM users
@@ -20,7 +22,7 @@ router.get("/", (req, res) => {
 });
 
 // POST - Yeni kullanıcı oluştur
-router.post("/", async (req, res) => {
+router.post("/", verifyToken, authorizeRoles("admin"), async (req, res) => {
     const { email, password, role } = req.body;
 
     if (!email || !password || !role) {
@@ -70,7 +72,7 @@ router.post("/", async (req, res) => {
 });
 
 // PUT - Kullanıcı bilgilerini güncelle
-router.put("/:id", async (req, res) => {
+router.put("/:id", verifyToken, authorizeRoles("admin"), async (req, res) => {
     const { email, password, role } = req.body;
 
     if (role && !validRoles.includes(role)) {
@@ -134,7 +136,7 @@ router.put("/:id", async (req, res) => {
 });
 
 // DELETE - Kullanıcı sil
-router.delete("/:id", (req, res) => {
+router.delete("/:id", verifyToken, authorizeRoles("admin"), (req, res) => {
     db.query(
         "DELETE FROM users WHERE id = ?",
         [req.params.id],
@@ -167,7 +169,9 @@ router.post("/login", (req, res) => {
          FROM users WHERE email = ?`,
         [email.trim().toLowerCase()],
         async (err, results) => {
-            if (err) return res.status(500).json({ error: err.message });
+            if (err) {
+                return res.status(500).json({ error: err.message });
+            }
 
             if (results.length === 0) {
                 return res.status(401).json({
@@ -177,6 +181,7 @@ router.post("/login", (req, res) => {
 
             try {
                 const user = results[0];
+
                 const isMatch = await bcrypt.compare(
                     password,
                     user.password_hash
@@ -188,16 +193,30 @@ router.post("/login", (req, res) => {
                     });
                 }
 
+                const token = jwt.sign(
+                    {
+                        id: user.id,
+                        email: user.email,
+                        role: user.role
+                    },
+                    process.env.JWT_SECRET,
+                    { expiresIn: "1h" }
+                );
+
                 res.json({
                     message: "Giriş başarılı.",
+                    token: token,
                     user: {
                         id: user.id,
                         email: user.email,
                         role: user.role
                     }
                 });
+
             } catch (error) {
-                res.status(500).json({ error: error.message });
+                res.status(500).json({
+                    error: error.message
+                });
             }
         }
     );
