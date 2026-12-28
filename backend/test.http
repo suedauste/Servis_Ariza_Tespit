@@ -700,3 +700,283 @@ Content-Type: application/json
     "vehicle_id": 2,
     "description": "Araç bakımı"
 }
+
+### Admin - İş emirlerini listele
+GET http://localhost:5000/api/work-orders
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4Nzg3NiwiZXhwIjoxNzk4NDkxNDc2fQ.zx72szGAV6KLfqDeWIPeQjw2razn-Wp-gKySI2paBIY
+
+### Admin giriş
+POST http://localhost:5000/api/users/login
+Content-Type: application/json
+
+{
+    "email": "ahmetdemir@gmail.com",
+    "password": "Test12345!"
+}
+
+### Admin - Yeni iş emri oluştur
+POST http://localhost:5000/api/work-orders
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+Content-Type: application/json
+
+{
+    "vehicle_id": 1,
+    "complaint": "Fren sistemi kontrolü"
+}
+
+### Admin - İş emrini güncelle
+PUT http://localhost:5000/api/work-orders/3
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+Content-Type: application/json
+
+{
+    "technician_id": 2,
+    "complaint": "Fren sistemi detaylı kontrol edilecek",
+    "status": "in_progress",
+    "completion_date": null
+
+} 
+
+### Admin - İş emrini sil
+DELETE http://localhost:5000/api/work-orders/3
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+
+### Admin - Arıza teşhislerini listele
+GET http://localhost:5000/api/diagnostics
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+
+### Admin - Yeni arıza teşhisi oluştur
+POST http://localhost:5000/api/diagnostics
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+Content-Type: application/json
+
+{
+    "work_order_id": 2,
+    "employee_id": 2,
+    "fault_description": "Motor kontrol sisteminde arıza tespit edildi.",
+    "severity": "medium"
+}
+
+
+### Admin - Arıza teşhisini güncelle
+PUT http://localhost:5000/api/diagnostics/4
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+Content-Type: application/json
+
+{
+    "fault_description": "Motor kontrol sisteminde detaylı arıza tespit edildi.",
+    "severity": "high"
+}
+
+### Admin - Arıza teşhisini sil
+DELETE http://localhost:5000/api/diagnostics/4
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+
+### Admin - Servis işlemlerini listele
+GET http://localhost:5000/api/service-operations
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+
+### Admin - Yeni servis işlemi oluştur
+POST http://localhost:5000/api/service-operations
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+Content-Type: application/json
+
+{
+    "work_order_id": 2,
+    "employee_id": 2,
+    "operation_name": "Motor kontrolü",
+    "description": "Motor sistemi kontrol edildi.",
+    "labor_cost": 500,
+    "status": "pending"
+}
+
+### Admin - Servis işlemini güncelle
+PUT http://localhost:5000/api/service-operations/2
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+Content-Type: application/json
+
+{
+    "operation_name": "Motor detaylı kontrolü",
+    "description": "Motor sistemi detaylı şekilde kontrol edildi.",
+    "labor_cost": 750,
+    "status": "completed"
+}
+
+### Admin - Servis işlemini sil
+DELETE http://localhost:5000/api/service-operations/2
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+
+
+### Admin - Tahmini maliyetleri listele
+GET http://localhost:5000/api/estimates
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+
+### Admin - Yeni tahmini maliyet oluştur
+POST http://localhost:5000/api/estimates
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+Content-Type: application/json
+
+{
+    "work_order_id": 2,
+    "total_labor_cost": 750,
+    "total_parts_cost": 1250
+}
+
+### Admin - Tahmini maliyeti güncelle
+PUT http://localhost:5000/api/estimates/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+Content-Type: application/json
+
+{
+    "total_labor_cost": 1000,
+    "total_parts_cost": 1500,
+    "status": "approved"
+}
+
+### Admin - Tahmini maliyeti sil
+DELETE http://localhost:5000/api/estimates/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+
+
+
+### Admin - Yedek parçaları listele
+GET http://localhost:5000/api/parts
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+
+### Admin - Yedek parçayı güncelle
+PUT http://localhost:5000/api/parts/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+Content-Type: application/json
+
+{
+    "part_name": "Hava Filtresi",
+    "part_code": "HF-002",
+    "description": "Renault Clio uyumlu yeni hava filtresi",
+    "purchase_price": 350,
+    "sale_price": 500,
+    "stock_quantity": 30,
+    "minimum_stock": 5
+}
+
+### Admin - Yedek parçayı sil
+DELETE http://localhost:5000/api/parts/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+
+### Admin - İş emrindeki parçaları listele
+GET http://localhost:5000/api/work-order-parts
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+
+### Admin - İş emrine parça ekle
+POST http://localhost:5000/api/work-order-parts
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+Content-Type: application/json
+
+{
+    "work_order_id": 2,
+    "part_id": 1,
+    "quantity": 2,
+    "unit_price": 500
+}
+
+### Admin - İş emrindeki parçayı güncelle
+PUT http://localhost:5000/api/work-order-parts/3
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+Content-Type: application/json
+
+{
+    "quantity": 3,
+    "unit_price": 550
+}
+
+### Admin - İş emrinden parçayı sil
+DELETE http://localhost:5000/api/work-order-parts/3
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+
+### Admin - Stok hareketlerini listele
+GET http://localhost:5000/api/inventory-movements
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+
+### Admin - Yeni stok hareketi oluştur
+POST http://localhost:5000/api/inventory-movements
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+Content-Type: application/json
+
+{
+    "part_id": 1,
+    "movement_type": "in",
+    "quantity": 5,
+    "description": "Yeni test stok girişi"
+}
+
+### Admin - Stok hareketini sil
+DELETE http://localhost:5000/api/inventory-movements/3
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+
+### Admin - Ödemeleri listele
+GET http://localhost:5000/api/payments
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+
+### Admin - Yeni ödeme oluştur
+POST http://localhost:5000/api/payments
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+Content-Type: application/json
+
+{
+    "work_order_id": 2,
+    "amount": 1500,
+    "payment_method": "credit_card",
+    "status": "completed"
+}
+
+### Admin - Ödemeyi güncelle
+PUT http://localhost:5000/api/payments/2
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+Content-Type: application/json
+
+{
+    "amount": 1750,
+    "payment_method": "cash",
+    "status": "completed"
+}
+
+### Admin - Ödemeyi sil
+DELETE http://localhost:5000/api/payments/2
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+
+### Admin - İş emri durum geçmişini listele
+GET http://localhost:5000/api/work-order-status-history
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+
+### Admin - Belirli iş emrinin durum geçmişi
+GET http://localhost:5000/api/work-order-status-history/work-order/2
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+
+### Admin - Yeni durum geçmişi oluştur
+POST http://localhost:5000/api/work-order-status-history
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+Content-Type: application/json
+
+{
+    "work_order_id": 2,
+    "old_status": "in_progress",
+    "new_status": "completed"
+}
+
+### Admin - İş emri fotoğraflarını listele
+GET http://localhost:5000/api/work-order-images
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+
+### Yeni iş emri fotoğrafı ekle
+POST http://localhost:5000/api/work-order-images
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
+Content-Type: application/json
+
+{
+    "work_order_id": 2,
+    "image_path": "uploads/test-fotograf.jpg",
+    "image_type": "before"
+}
+
+### Fotoğraf kaydını sil
+DELETE http://localhost:5000/api/work-order-images/2
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhaG1ldGRlbWlyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5ODQ4ODA2OSwiZXhwIjoxNzk4NDkxNjY5fQ.CjDcdaKVaoCUAfQqoictSg8AxNDN7WFZlW7_Eepcjtk
